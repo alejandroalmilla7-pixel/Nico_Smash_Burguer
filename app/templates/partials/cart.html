@@ -1,0 +1,41 @@
+<!-- BOTÓN FLOTANTE DEL CARRITO -->
+<div id="floatingCartBar" class="floating-cart-bar" style="display: none;">
+    <div class="cart-bar-info">
+        <span id="cartItemCount">0 items</span>
+        <span id="cartTotalPrice">$0.00 MXN</span>
+    </div>
+    <div class="cart-bar-action">
+        Ver Pedido 🛒
+    </div>
+</div>
+
+<!-- MODAL / SECCIÓN DE CHECKOUT Y CARRITO -->
+<div id="cartModal" class="cart-modal" style="display: none;">
+    <div class="cart-modal-content">
+        <div class="cart-modal-header">
+            <h3>Tu Comanda / Carrito</h3>
+            <button class="close-modal-btn" id="btnCloseModal">✕</button>
+        </div>
+        
+        <div id="cartItemsList">
+            <p class="empty-cart">No hay productos seleccionados aún.</p>
+        </div>
+
+        <form id="pedidoForm" class="order-form">
+            <h3>Datos de Envío y Pago</h3>
+            <label for="nombreCliente">Nombre del Cliente:</label>
+            <input type="text" id="nombreCliente" placeholder="Tu nombre..." required>
+
+            <label for="metodoPago">Método de Pago:</label>
+            <select id="metodoPago" required>
+                <option value="efectivo">Efectivo</option>
+                <option value="transferencia">Transferencia</option>
+            </select>
+
+            <label for="direccionTexto">Dirección de Google Maps:</label>
+            <input type="text" id="direccionTexto" placeholder="Ej. Av. Principal 123, Comalcalco" required>
+
+            <button type="submit" id="submitOrderBtn" class="btn-submit" disabled>Confirmar y Enviar a Cocina</button>
+        </form>
+    </div>
+</div>

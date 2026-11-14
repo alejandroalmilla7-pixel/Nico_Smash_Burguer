@@ -8,94 +8,12 @@
 </head>
 <body>
 
-    <!-- VISTA 1: PORTADA / LANDING PAGE -->
-    <div id="landingView" class="landing-container">
-        <div class="landing-content">
-            <div class="landing-logo">🍔 NICO SMASH</div>
-            <p class="landing-tagline">Las smash más jugosas de Comalcalco</p>
-            <p class="landing-sub">Pide en línea y recibe tu comanda directo en cocina al instante.</p>
-            <button class="btn-main-action" onclick="iniciarPedido()">Hacer mi pedido</button>
-        </div>
-    </div>
+    <!-- Incluir Vistas Parciales -->
+    {% include "partials/landing.html" %}
+    {% include "partials/menu.html" %}
+    {% include "partials/cart.html" %}
 
-    <!-- VISTA 2: APLICACIÓN PRINCIPAL (MENÚ Y PEDIDO) -->
-    <div id="mainAppView" class="app-container" style="display: none;">
-        
-        <div class="top-bar">
-            <button class="btn-back-landing" onclick="volverAlInicio()">← Volver al inicio</button>
-            <div class="banner-text">Menú Activo</div>
-        </div>
-
-        <header class="brand-header">
-            <h1>NICO SMASH</h1>
-            <p>Elige lo que se te antoje</p>
-        </header>
-
-        <!-- SECCIÓN DE GANCHO: LA FAVORITA DE LA CASA (FUERA DE LAS PESTAÑAS) -->
-        <div id="featuredProductContainer" class="featured-section">
-            <!-- Inyectado dinámicamente como elemento destacado -->
-        </div>
-
-        <!-- Pestañas de Categorías -->
-        <div class="categories-nav">
-            <button class="cat-btn active" onclick="cambiarCategoria('Smash')">🍔 Smash</button>
-            <button class="cat-btn" onclick="cambiarCategoria('Papas')">🍟 Papas</button>
-            <button class="cat-btn" onclick="cambiarCategoria('Sodas Italianas')">🥤 Sodas</button>
-            <button class="cat-btn" onclick="cambiarCategoria('Refrescos')">🧊 Refrescos</button>
-        </div>
-
-        <!-- Leyenda obligatoria -->
-        <div class="info-legend">
-            <p>⚠️ <em>Todas nuestras hamburguesas incluyen 150g de papas a la francesa.</em></p>
-        </div>
-
-        <!-- Contenedor del Catálogo por Categorías -->
-        <div id="catalogContainer" class="catalog-grid">
-            <!-- Inyectado dinámicamente por JS -->
-        </div>
-    </div>
-
-    <!-- BOTÓN FLOTANTE DEL CARRITO -->
-    <div id="floatingCartBar" class="floating-cart-bar" style="display: none;" onclick="toggleCartModal()">
-        <div class="cart-bar-info">
-            <span id="cartItemCount">0 items</span> • <span id="cartTotalPrice">$0.00 MXN</span>
-        </div>
-        <div class="cart-bar-action">
-            Ver Pedido 🛒
-        </div>
-    </div>
-
-    <!-- MODAL / SECCIÓN DE CHECKOUT Y CARRITO -->
-    <div id="cartModal" class="cart-modal" style="display: none;">
-        <div class="cart-modal-content">
-            <div class="cart-modal-header">
-                <h3>Tu Comanda / Carrito</h3>
-                <button class="close-modal-btn" onclick="toggleCartModal()">✕</button>
-            </div>
-            
-            <div id="cartItemsList">
-                <p class="empty-cart">No hay productos seleccionados aún.</p>
-            </div>
-
-            <form id="pedidoForm" class="order-form">
-                <h3>Datos de Envío y Pago</h3>
-                <label for="nombreCliente">Nombre del Cliente:</label>
-                <input type="text" id="nombreCliente" placeholder="Tu nombre..." required>
-
-                <label for="metodoPago">Método de Pago:</label>
-                <select id="metodoPago" required>
-                    <option value="efectivo">Efectivo</option>
-                    <option value="transferencia">Transferencia</option>
-                </select>
-
-                <label for="direccionTexto">Dirección de Google Maps:</label>
-                <input type="text" id="direccionTexto" placeholder="Ej. Av. Principal 123, Comalcalco" required>
-
-                <button type="submit" id="submitOrderBtn" class="btn-submit" disabled>Confirmar y Enviar a Cocina</button>
-            </form>
-        </div>
-    </div>
-
-    <script src="{{ url_for('static', path='js/cliente.js') }}"></script>
+    <!-- Script principal como Módulo ES6 -->
+    <script type="module" src="{{ url_for('static', path='js/main.js') }}"></script>
 </body>
 </html>

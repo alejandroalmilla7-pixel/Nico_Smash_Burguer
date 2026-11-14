@@ -5,9 +5,13 @@ services:
       - "8000:8000"
     environment:
       - DATABASE_URL=postgresql://postgres:password123@db:5432/nombres_db
+    volumes:
+      - ./app:/app/app
+      - ./.env:/app/.env # Opcional: para reflejar cambios en variables de entorno si aplica
     depends_on:
       db:
         condition: service_healthy
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
   db:
     image: postgres:15-alpine
