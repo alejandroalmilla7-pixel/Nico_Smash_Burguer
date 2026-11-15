@@ -22,7 +22,7 @@ class Producto(Base):
     __tablename__ = "productos"
 
     id = Column(Integer, primary_key=True, index=True)
-    categoria = Column(String, nullable=False, index=True)  # "hamburguesas", "papas", "bebidas", etc.
+    categoria = Column(String, nullable=False, index=True)  
     nombre = Column(String, unique=True, nullable=False)
     descripcion = Column(String, nullable=False)
     precio = Column(Float, nullable=False)
@@ -33,10 +33,10 @@ class Pedido(Base):
     id = Column(Integer, primary_key=True, index=True)
     usuario_id = Column(Integer, ForeignKey("usuarios.id"), nullable=False)
     
-    metodo_pago = Column(String, nullable=False)  # "efectivo" o "transferencia"
-    estado = Column(String, nullable=False, default="pendiente") # "pendiente", "aceptado", "en_camino", "entregado", "cancelado"
+    metodo_pago = Column(String, nullable=False)  
+    estado = Column(String, nullable=False, default="pendiente") 
     direccion_texto = Column(String, nullable=False) 
-    latitud = Column(Float, nullable=True)          
+    latitud = Column(Float, nullable=True)           
     longitud = Column(Float, nullable=True)         
     
     fecha_creacion = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
@@ -46,7 +46,6 @@ class Pedido(Base):
 
     @property
     def cliente_nombre(self) -> str:
-        """Propiedad auxiliar para exponer el nombre del cliente como string al serializar."""
         return self.cliente.nombre if self.cliente else "Desconocido"
 
 class DetallePedido(Base):
@@ -57,6 +56,7 @@ class DetallePedido(Base):
     
     tipo_producto = Column(String, nullable=False)  
     nombre_producto = Column(String, nullable=False) 
+    precio_unitario = Column(Float, nullable=False)  # <-- Registra el precio histórico
     cantidad = Column(Integer, nullable=False, default=1) 
 
     pedido = relationship("Pedido", back_populates="detalles")

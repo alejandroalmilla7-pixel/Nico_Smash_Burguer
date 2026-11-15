@@ -12,7 +12,6 @@ router = APIRouter(
 
 @router.post("", response_model=dict, status_code=status.HTTP_201_CREATED)
 def crear_pedido(data: PedidoCreateSchema, db: Session = Depends(get_db)):
-    # Buscar o crear el usuario cliente de manera transaccional
     usuario = db.query(Usuario).filter(Usuario.nombre == data.nombre_cliente).first()
     if not usuario:
         usuario = Usuario(nombre=data.nombre_cliente)
@@ -20,7 +19,6 @@ def crear_pedido(data: PedidoCreateSchema, db: Session = Depends(get_db)):
         db.commit()
         db.refresh(usuario)
 
-    # Crear la entidad principal del pedido
     nuevo_pedido = Pedido(
         usuario_id=usuario.id,
         metodo_pago=data.metodo_pago,
@@ -33,12 +31,12 @@ def crear_pedido(data: PedidoCreateSchema, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(nuevo_pedido)
 
-    # Registrar los detalles (ítems) del pedido
     for item in data.items:
         nuevo_detalle = DetallePedido(
             pedido_id=nuevo_pedido.id,
             tipo_producto=item.tipo_producto,
             nombre_producto=item.nombre_producto,
+            precio_unitario=item.precio_unitario, # <-- Guardado en BD
             cantidad=item.cantidad
         )
         db.add(nuevo_detalle)
@@ -51,8 +49,6 @@ def listar_pedidos(estado: Optional[str] = None, db: Session = Depends(get_db)):
     query = db.query(Pedido)
     if estado:
         query = query.filter(Pedido.estado == estado)
-    
-    # Retorna directamente los objetos ORM; Pydantic se encarga de serializarlos limpiamente
     return query.order_by(Pedido.fecha_creacion.desc()).all()
 
 @router.patch("/{pedido_id}/estado", response_model=dict)

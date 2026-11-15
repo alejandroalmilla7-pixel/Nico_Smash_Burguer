@@ -4,7 +4,6 @@ import { iniciarPedido, volverAlInicio, toggleCartModal, renderizarFavorita, cam
 import { vaciarCarrito } from './cart.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
-    // 1. Cargar productos e inicializar estado
     const productos = await fetchProductos();
     const smashProds = productos.filter(p => p.categoria === 'Smash');
 
@@ -21,13 +20,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     cambiarCategoria('Smash');
 
-    // 2. Asociar Listeners de UI
     document.getElementById('btnIniciarPedido').addEventListener('click', iniciarPedido);
     document.getElementById('btnVolverInicio').addEventListener('click', volverAlInicio);
     document.getElementById('floatingCartBar').addEventListener('click', toggleCartModal);
     document.getElementById('btnCloseModal').addEventListener('click', toggleCartModal);
 
-    // Listeners de pestañas de categorías
     document.querySelectorAll('.cat-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
             const cat = e.currentTarget.getAttribute('data-categoria');
@@ -35,7 +32,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     });
 
-    // 3. Listener del formulario de pedidos
     document.getElementById('pedidoForm').addEventListener('submit', async (e) => {
         e.preventDefault();
 
@@ -48,6 +44,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             items: state.carrito.map(i => ({
                 tipo_producto: i.tipo_producto,
                 nombre_producto: i.nombre_producto,
+                precio_unitario: i.precio_unitario, // <-- Enviado correctamente al backend
                 cantidad: i.cantidad
             }))
         };

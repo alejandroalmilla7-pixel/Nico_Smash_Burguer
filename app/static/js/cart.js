@@ -9,7 +9,7 @@ export function agregarAlCarrito(tipo, nombre, precio) {
         state.carrito.push({
             tipo_producto: tipo,
             nombre_producto: nombre,
-            precio_unitario: precio,
+            precio_unitario: precio, // <-- Propiedad clave añadida
             cantidad: 1
         });
     }
