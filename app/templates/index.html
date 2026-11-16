@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nico Smash - Comalcalco</title>
-    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/landing.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/menu.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/order-status.css') }}">
 </head>
 <body>
 
@@ -12,6 +16,7 @@
     {% include "partials/landing.html" %}
     {% include "partials/menu.html" %}
     {% include "partials/cart.html" %}
+    {% include "partials/order_status_modal.html" %}
 
     <!-- Script principal como Módulo ES6 -->
     <script type="module" src="{{ url_for('static', path='js/main.js') }}"></script>

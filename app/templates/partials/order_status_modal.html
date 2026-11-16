@@ -1,0 +1,23 @@
+<div id="orderStatusModal" class="cart-modal" style="display: none;">
+    <div class="cart-modal-content">
+        <div class="cart-modal-header">
+            <h3>Seguimiento de Pedido</h3>
+            <button type="button" class="close-modal-btn" id="btnCloseStatusModal">✕</button>
+        </div>
+
+        <form id="buscarPedidoForm" class="status-search-form">
+            <input 
+                type="number" 
+                id="inputBuscarFolio" 
+                placeholder="Ingresa tu N° de pedido (ej. 12)" 
+                min="1" 
+                required
+            >
+            <button type="submit" class="btn-search-order">Buscar</button>
+        </form>
+
+        <div id="orderStatusResult" class="order-status-result">
+            <p class="empty-cart">Ingresa tu número de pedido para ver su avance en cocina.</p>
+        </div>
+    </div>
+</div>

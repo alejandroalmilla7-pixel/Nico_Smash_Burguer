@@ -1,0 +1,47 @@
+:root {
+    /* Paleta de marca */
+    --bg-body: #2b090e;
+    --bg-dark: #1a0508;
+    --bg-surface: #3c0c13;
+    --bg-surface-alt: #4a0e17;
+    --bg-tab: #58111a;
+
+    /* Superficies claras (tarjetas y modales) */
+    --card-cream: #fff8e8;
+    --card-cream-highlight: #fffcf2;
+    --card-cream-gradient: linear-gradient(135deg, #fffcf2 0%, #fff3d6 100%);
+    --white: #ffffff;
+
+    /* Acentos y textos */
+    --accent-gold: #ffc107;
+    --accent-gold-hover: #ffca2c;
+    --text-light-pink: #f8d7da;
+    --text-dark: #333333;
+    --text-muted: #666666;
+    --text-subtle: #888888;
+
+    /* Estados semánticos */
+    --color-danger: #d9534f;
+    --color-crimson: #8B0000;
+    --color-crimson-hover: #a71d2a;
+    --color-success: #28a745;
+    --color-info: #17a2b8;
+    --color-primary: #007bff;
+    --color-warning-dark: #e0a800;
+
+    /* Sombras y radios */
+    --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.2);
+    --shadow-container: 0 8px 20px rgba(0, 0, 0, 0.5);
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-pill: 30px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+    padding-bottom: 80px; /* Espacio para el bottom bar flotante */
+}

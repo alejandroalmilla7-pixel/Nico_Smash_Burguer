@@ -1,8 +1,21 @@
 <div id="landingView" class="landing-container">
     <div class="landing-content">
+        <div class="landing-image-wrapper">
+            <img 
+                src="{{ url_for('static', path='img/logo.png') }}" 
+                alt="Nico Smash Burger Logo" 
+                class="landing-hero-img"
+                width="220"
+                height="220"
+                fetchpriority="high"
+            >
+        </div>
         <div class="landing-logo">🍔 NICO SMASH</div>
         <p class="landing-tagline">Las smash más jugosas de Comalcalco</p>
         <p class="landing-sub">Pide en línea y recibe tu comanda directo en cocina al instante.</p>
-        <button class="btn-main-action" id="btnIniciarPedido">Hacer mi pedido</button>
+        <div class="landing-actions">
+            <button class="btn-main-action" id="btnIniciarPedido">Hacer mi pedido</button>
+            <button class="btn-secondary-action" id="btnVerEstadoPedido">Estado de mi pedido</button>
+        </div>
     </div>
 </div>

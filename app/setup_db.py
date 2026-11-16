@@ -1,8 +1,10 @@
 import sys
 
 from sqlalchemy.orm import Session
-from app.database import SessionLocal, engine
-from app.models import Base, Producto
+# IMPORTACIÓN CORREGIDA: Base se extrae directamente de database
+from app.database import SessionLocal, engine, Base
+# Solo importamos las entidades (modelos ORM) que necesitamos instanciar
+from app.models import Producto
 
 def seed_productos(db: Session):
     # Menú inicial extraído exactamente de la información oficial del sistema
@@ -100,7 +102,8 @@ def seed_productos(db: Session):
     print(f"[SEEDS] Proceso finalizado. Se insertaron {productos_agregados} nuevos productos en el menú.")
 
 if __name__ == "__main__":
-    # Asegurar que las tablas existan antes de sembrar
+    # La importación de 'Producto' arriba garantiza que Base.metadata 
+    # ya registró las tablas.
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:

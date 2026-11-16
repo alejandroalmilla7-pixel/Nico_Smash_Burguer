@@ -1,7 +1,8 @@
 import { state } from './state.js';
 import { fetchProductos, enviarPedidoAPI } from './api.js';
-import { iniciarPedido, volverAlInicio, toggleCartModal, renderizarFavorita, cambiarCategoria, actualizarVistaCarrito } from './ui.js';
+import { iniciarPedido, volverAlInicio, toggleCartModal, renderizarFavorita, cambiarCategoria } from './ui.js';
 import { vaciarCarrito } from './cart.js';
+import { abrirModalEstado, cerrarModalEstado, consultarYRenderizarPedido, guardarUltimoPedidoId } from './order-status.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
     const productos = await fetchProductos();
@@ -20,10 +21,22 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     cambiarCategoria('Smash');
 
+    // Navegación principal
     document.getElementById('btnIniciarPedido').addEventListener('click', iniciarPedido);
     document.getElementById('btnVolverInicio').addEventListener('click', volverAlInicio);
     document.getElementById('floatingCartBar').addEventListener('click', toggleCartModal);
     document.getElementById('btnCloseModal').addEventListener('click', toggleCartModal);
+
+    // Eventos de seguimiento de estado de pedido
+    document.getElementById('btnVerEstadoPedido').addEventListener('click', () => abrirModalEstado());
+    document.getElementById('btnCloseStatusModal').addEventListener('click', cerrarModalEstado);
+    document.getElementById('buscarPedidoForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const folio = document.getElementById('inputBuscarFolio').value.trim();
+        if (folio) {
+            consultarYRenderizarPedido(folio, true);
+        }
+    });
 
     document.querySelectorAll('.cat-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -44,7 +57,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             items: state.carrito.map(i => ({
                 tipo_producto: i.tipo_producto,
                 nombre_producto: i.nombre_producto,
-                precio_unitario: i.precio_unitario, // <-- Enviado correctamente al backend
+                precio_unitario: i.precio_unitario,
                 cantidad: i.cantidad
             }))
         };
@@ -53,11 +66,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             const response = await enviarPedidoAPI(payload);
 
             if (response.ok) {
-                alert('¡Pedido realizado con éxito! Comanda enviada a cocina.');
+                const data = await response.json();
+                guardarUltimoPedidoId(data.pedido_id);
+
                 vaciarCarrito();
                 document.getElementById('pedidoForm').reset();
                 toggleCartModal();
                 volverAlInicio();
+
+                // Abre automáticamente el modal mostrando el estado de la orden recién creada
+                abrirModalEstado(data.pedido_id);
             } else {
                 alert('Hubo un error al registrar el pedido.');
             }

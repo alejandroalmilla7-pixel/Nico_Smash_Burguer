@@ -17,3 +17,14 @@ export async function enviarPedidoAPI(payload) {
     });
     return response;
 }
+
+export async function fetchEstadoPedido(pedidoId) {
+    const response = await fetch(`/pedidos/${encodeURIComponent(pedidoId)}`);
+    if (response.status === 404) {
+        return { notFound: true };
+    }
+    if (!response.ok) {
+        throw new Error('Error al consultar el estado del pedido');
+    }
+    return await response.json();
+}

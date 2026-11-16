@@ -3,7 +3,12 @@ from sqlalchemy.orm import Session
 from typing import List, Optional
 from app.database import get_db
 from app.models import Usuario, Pedido, DetallePedido
-from app.schemas import PedidoCreateSchema, PedidoResponseSchema, PedidoUpdateEstadoSchema
+from app.schemas import (
+    PedidoCreateSchema,
+    PedidoResponseSchema,
+    PedidoPublicStatusSchema,
+    PedidoUpdateEstadoSchema
+)
 
 router = APIRouter(
     prefix="/pedidos",
@@ -36,7 +41,7 @@ def crear_pedido(data: PedidoCreateSchema, db: Session = Depends(get_db)):
             pedido_id=nuevo_pedido.id,
             tipo_producto=item.tipo_producto,
             nombre_producto=item.nombre_producto,
-            precio_unitario=item.precio_unitario, # <-- Guardado en BD
+            precio_unitario=item.precio_unitario,
             cantidad=item.cantidad
         )
         db.add(nuevo_detalle)
@@ -50,6 +55,13 @@ def listar_pedidos(estado: Optional[str] = None, db: Session = Depends(get_db)):
     if estado:
         query = query.filter(Pedido.estado == estado)
     return query.order_by(Pedido.fecha_creacion.desc()).all()
+
+@router.get("/{pedido_id}", response_model=PedidoPublicStatusSchema)
+def obtener_estado_pedido(pedido_id: int, db: Session = Depends(get_db)):
+    pedido = db.query(Pedido).filter(Pedido.id == pedido_id).first()
+    if not pedido:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Pedido no encontrado")
+    return pedido
 
 @router.patch("/{pedido_id}/estado", response_model=dict)
 def actualizar_estado_pedido(pedido_id: int, data: PedidoUpdateEstadoSchema, db: Session = Depends(get_db)):

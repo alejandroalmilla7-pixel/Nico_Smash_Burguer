@@ -14,7 +14,7 @@ class ProductoResponseSchema(BaseModel):
 class ItemPedidoSchema(BaseModel):
     tipo_producto: str = Field(..., description="Categoría del producto")
     nombre_producto: str = Field(..., description="Nombre específico del producto")
-    precio_unitario: float = Field(..., ge=0, description="Precio unitario al momento de la compra") # <-- Incluido
+    precio_unitario: float = Field(..., ge=0, description="Precio unitario al momento de la compra")
     cantidad: int = Field(..., gt=0)
 
     model_config = ConfigDict(from_attributes=True)
@@ -40,6 +40,15 @@ class PedidoResponseSchema(BaseModel):
     direccion_texto: str
     latitud: Optional[float] = None
     longitud: Optional[float] = None
+    fecha_creacion: datetime
+    items: List[ItemPedidoResponseSchema] = Field(validation_alias="detalles")
+
+    model_config = ConfigDict(from_attributes=True, populate_by_name=True)
+
+class PedidoPublicStatusSchema(BaseModel):
+    id: int
+    estado: str
+    metodo_pago: str
     fecha_creacion: datetime
     items: List[ItemPedidoResponseSchema] = Field(validation_alias="detalles")
 
