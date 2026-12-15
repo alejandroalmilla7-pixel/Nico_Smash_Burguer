@@ -1,0 +1,16 @@
+2. Quitar las notificaciones de pedidos pendientes
+3. Suavizar los bordes, uniformar los botones y usar una fuente más elegante
+4. Agregar imágenes a cada artículo
+5. Incluir nombre y número de contacto en cada pedido
+6. Cerrar "Ver pedido" y volver a la pantalla principal, aunque se cierre por accidente
+7. Manejar "persona" como atributo, no como entidad
+8. Elegir entre recoger o entrega a domicilio
+9. Permitir al admin cambiar el estado: recibido en cocina, preparando tu smash, en camino y entregado
+10. Reflejar los estados que marque el admin (en seguimiento)
+11. Mostrar al menos dos secciones: "Pedidos pendientes" y "Analítica"
+12. Cambiar ventas semanales por quincenales, con ticket promedio quincenal ("Ventas de hoy" se queda igual)
+13. En el historial, registrar solo pedidos pagados, con ID, fecha y hora de recepción
+14. Permitir efectivo en ambos casos, o transferencia (por ahora a número de cuenta) + Revisar y aceptar manualmente los pedidos en efectivo
+15. Asignar un ID único a cada pedido, ligado al usuario y visible solo para él + No rellenar ese campo automáticamente
+16. Elegir la ubicación de entrega con Google Maps
+17. Aceptar automáticamente las transferencias pagadas por pasarela
