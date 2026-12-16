@@ -48,18 +48,50 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('pedidoForm').addEventListener('submit', async (e) => {
         e.preventDefault();
 
+        const nombreCliente = document.getElementById('nombreCliente').value.trim();
+        const direccionTexto = document.getElementById('direccionTexto').value.trim();
+
+        if (nombreCliente.length < 2) {
+            alert('Ingresa un nombre válido de al menos 2 caracteres.');
+            return;
+        }
+
+        if (direccionTexto.length < 5) {
+            alert('Ingresa una dirección válida de al menos 5 caracteres.');
+            return;
+        }
+
+        if (state.carrito.length === 0) {
+            alert('Agrega al menos un producto al carrito.');
+            return;
+        }
+
+        const items = state.carrito.map(i => ({
+            tipo_producto: String(i.tipo_producto || '').trim(),
+            nombre_producto: String(i.nombre_producto || '').trim(),
+            precio_unitario: Number(i.precio_unitario),
+            cantidad: Number(i.cantidad)
+        }));
+
+        if (items.some(item =>
+            !item.tipo_producto ||
+            !item.nombre_producto ||
+            !Number.isFinite(item.precio_unitario) ||
+            item.precio_unitario < 0 ||
+            !Number.isInteger(item.cantidad) ||
+            item.cantidad <= 0
+        )) {
+            alert('El carrito contiene un producto inválido. Elimina ese producto y agrégalo nuevamente.');
+            return;
+        }
+
         const payload = {
-            nombre_cliente: document.getElementById('nombreCliente').value,
+            nombre_cliente: nombreCliente,
             metodo_pago: document.getElementById('metodoPago').value,
-            direccion_texto: document.getElementById('direccionTexto').value,
+            direccion_texto: direccionTexto,
             latitud: null,
             longitud: null,
-            items: state.carrito.map(i => ({
-                tipo_producto: i.tipo_producto,
-                nombre_producto: i.nombre_producto,
-                precio_unitario: i.precio_unitario,
-                cantidad: i.cantidad
-            }))
+            items
         };
 
         try {
@@ -77,7 +109,19 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // Abre automáticamente el modal mostrando el estado de la orden recién creada
                 abrirModalEstado(data.pedido_id);
             } else {
-                alert('Hubo un error al registrar el pedido.');
+                let mensaje = 'Hubo un error al registrar el pedido.';
+
+                if (response.status === 422) {
+                    const detalle = await response.json();
+                    const errores = detalle.detail || [];
+                    if (errores.length > 0) {
+                        const campos = errores.map(error => error.loc?.slice(1).join('.') || 'datos');
+                        mensaje = `Datos inválidos en: ${[...new Set(campos)].join(', ')}.`;
+                    }
+                }
+
+                console.error('Error al registrar el pedido:', response.status, mensaje);
+                alert(mensaje);
             }
         } catch (error) {
             console.error('Error de red:', error);
