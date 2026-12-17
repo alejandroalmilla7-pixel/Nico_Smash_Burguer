@@ -63,7 +63,7 @@ export function calcularMetricasVentas(pedidos) {
         itemRow.className = 'cart-item-row';
         itemRow.style.margin = '8px 0';
         itemRow.innerHTML = `
-            <span><strong>#${p.id}</strong> - ${p.nombre_cliente || p.cliente || 'Cliente'} <small style="color: #666;">(${fechaFormateada})</small> (${p.estado.toUpperCase()})</span>
+            <span><strong>#${p.id}</strong> - <small style="color: #666;">(${fechaFormateada})</small></span>
             <span style="color: #d9534f; font-weight: bold;">$${totalPedido.toFixed(2)} MXN</span>
         `;
         contenedorHistorico.appendChild(itemRow);
